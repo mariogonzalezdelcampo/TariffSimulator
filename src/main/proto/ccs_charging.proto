@@ -1,0 +1,85 @@
+syntax = "proto3";
+
+package ccs.charging;
+
+// ------
+// Common structures
+// ------
+
+message RatingGroupRequest {
+  uint32 ratingGroup = 1;         // ID del rating group solicitado
+  uint64 requestedUnits = 2;      // Solo aplica en Update/Release (0 en Create)
+}
+
+message RatingGroupResponse {
+  uint32 ratingGroup = 1;         // ID del rating group procesado
+  uint64 grantedUnits = 2;        // Cuota concedida (solo si success)
+  uint32 validityTime = 3;        // En segundos (solo si success)
+  ErrorInfo error = 4;            // Null si success
+}
+
+message ErrorInfo {
+  uint32 code = 1;                // Código de error por rating group
+  string description = 2;         // Texto opcional
+}
+
+// ------
+// Requests
+// ------
+
+message CreateRequest {
+  string chargingDataReference = 1;
+  uint64 invocationSequenceNumber = 2;
+  string subscriberIdentifier = 3;
+  int64 invocationTimestamp = 4;           // epoch millis
+  repeated RatingGroupRequest ratingGroups = 5;
+  string mcc = 6;
+  string mnc = 7;
+}
+
+message UpdateRequest {
+  string chargingDataReference = 1;
+  uint64 invocationSequenceNumber = 2;
+  repeated RatingGroupRequest ratingGroups = 3; // incluye unidades consumidas
+  string mcc = 4;                               // NUEVO
+  string mnc = 5;                               // NUEVO
+}
+
+message ReleaseRequest {
+  string chargingDataReference = 1;
+  uint64 invocationSequenceNumber = 2;
+  repeated RatingGroupRequest ratingGroups = 3; // unidades consumidas finales
+  string mcc = 4;                               // NUEVO
+  string mnc = 5;                               // NUEVO
+}
+
+// ------
+// Responses
+// ------
+
+message CreateResponse {
+  string chargingDataReference = 1;
+  uint64 invocationSequenceNumber = 2;
+  repeated RatingGroupResponse ratingGroups = 3;
+}
+
+message UpdateResponse {
+  string chargingDataReference = 1;
+  uint64 invocationSequenceNumber = 2;
+  repeated RatingGroupResponse ratingGroups = 3;
+}
+
+message ReleaseResponse {
+  string chargingDataReference = 1;
+  uint64 invocationSequenceNumber = 2;
+}
+
+// ------
+// gRPC Service
+// ------
+
+service ChargingService {
+  rpc CreateQuota (CreateRequest) returns (CreateResponse);
+  rpc UpdateQuota (UpdateRequest) returns (UpdateResponse);
+  rpc ReleaseQuota (ReleaseRequest) returns (ReleaseResponse);
+}

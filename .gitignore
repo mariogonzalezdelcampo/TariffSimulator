@@ -1,0 +1,66 @@
+# Maven build output files
+target/
+!.gitkeep
+*.log
+*.class
+*.jar
+*.war
+*.ear
+*.zip
+*.tar.gz
+*.tgz
+*.rar
+*.7z
+*.exe
+*.dll
+*.so
+*.dylib
+*.pdb
+*.obj
+*.o
+*.a
+*.lib
+*.class
+*.jar
+*.war
+*.ear
+*.zip
+*.tar.gz
+*.tgz
+*.rar
+*.7z
+*.exe
+*.dll
+*.so
+*.dylib
+*.pdb
+*.obj
+*.o
+*.a
+*.lib
+# Maven local repository cache (optional)
+~/.m2/repository/
+# IDE files
+.idea/
+*.iml
+*.ipr
+*.iws
+# VS Code settings
+.vscode/
+# OS generated files
+.DS_Store
+Thumbs.db
+# Logs
+logs/
+# Build output directories
+bin/
+build/
+out/
+# Temporary files
+*.tmp
+*.swp
+*.swo
+# Protobuf generated sources (will be regenerated)
+src/main/java/ccs/**
+# Generated resources
+src/main/resources/*.class

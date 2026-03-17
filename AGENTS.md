@@ -1,0 +1,10 @@
+This is an application that simulates a tariff module that communicates with a CHF module using gRPC+protobuf.
+The contract is defined in the CCS_IDL folder of this project.
+This application will act as the server (Tarificador) that will receive the messages from the CHF application (client)
+This application will be written in Java 17 using the best practices in the market.
+The expected behavior of this tariff module is:
+- Host and port where the HTTP/2 server is listening will be configurable. Default values are localhost and 8081 port.
+- The application will generate logs in a log file (configurable path) that will be used for debugging purposes. When building the code you will include the relevant logs that will allow to do that. Each log will include the proper level of details that will allow debugging.
+- When receiving a CreateQuota request the application will return a successful response. chargingDataReference and invocationSequenceNumber in the response will be the same ones received in the create operation. The application will include as many rating group response elements in the response as the ones received in the create operation, rating groups will be the same, granted units will be a random value between 4MB and 5MB (this shall be converted to bytes) and validity time will be 3600 seconds.
+- When receiving an UpdateQuota operation the application will return a successful response. chargingDataReference and invocationSequenceNumber in the response will be the same ones received in the create operation. The application will include as many rating group response elements in the response as the ones received in the create operation, rating groups will be the same, granted units will be a random value between 4MB and 5MB (this shall be converted to bytes) and validity time will be 3600 seconds.
+- When receiving a ReleaseQuota operation you will include in the response the same chargingDataReference and invocationSequenceNumber you received in the request.

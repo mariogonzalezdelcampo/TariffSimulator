@@ -1,0 +1,4 @@
+# Application configuration
+host: localhost
+port: 8081
+logFile: logs/tariff.log
